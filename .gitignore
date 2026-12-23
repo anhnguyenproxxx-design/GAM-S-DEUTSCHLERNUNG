@@ -1,0 +1,50 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# env files (never commit real secrets)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Large binary source audio: migrated to Supabase Storage by
+# scripts/upload-audio.mjs, not meant to live in git. Keep the folder itself
+# (so content-source/ structure is visible) but ignore the actual .mp3 bytes.
+content-source/audio/*.mp3
+
+# Generated seed JSON can be large (derived from content-source); regenerate
+# any time with `node scripts/migrate-content.mjs`.
+supabase/seed/*.generated.json
+
+# Plain-SQL seed statements generated for pushing content via the Supabase
+# execute_sql tool when a service-role key isn't available. Regenerate with
+# `node scripts/gen-sql-seed.mjs`.
+supabase/seed_sql/
